@@ -1,5 +1,9 @@
 # Truth at Hang-up
 
+[![CI](https://github.com/andrewbolaji/truth-at-hangup/actions/workflows/ci.yml/badge.svg)](https://github.com/andrewbolaji/truth-at-hangup/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+An evaluation platform for voice agents: it scores whether the caller hangs up believing what the records actually say.
+
 **Does a caller hang up believing what the clinic's records say?**
 
 After a timeout, the baseline agent looked up the result in **0 of 9** calls. In [one of them](#the-call-to-watch) it told the caller twice that nothing had changed. The visit had already moved. The check on how the call *ended* passed.
@@ -193,3 +197,7 @@ Open `#/findings`. In order: guess-free timeouts in the tool layer, create the c
 **A decision I made rather than delegated:** I insisted on calling the agent myself and labeling by hand. On Porter, my own calls found what replay missed, so I didn't want a system that only ever talks to itself.
 
 **Next:** a second rater and contradiction labels; timeouts at different points in the call; the same checks on recorded audio; post-call patient questions as ground truth for belief.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
