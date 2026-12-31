@@ -1,4 +1,6 @@
-# Truth at Hang-up
+<p align="center">
+  <img src="docs/img/hero.png" alt="Truth at Hang-up. The caller heard Wednesday at 2 PM. The record says Thursday at 10:30 AM." width="100%">
+</p>
 
 [![CI](https://github.com/andrewbolaji/truth-at-hangup/actions/workflows/ci.yml/badge.svg)](https://github.com/andrewbolaji/truth-at-hangup/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -21,6 +23,7 @@ The call sounds careful and ends politely, so a check on how it ended passes. Th
 ## Architecture
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "16px", "primaryColor": "#1d2521", "primaryTextColor": "#f4f5f2", "primaryBorderColor": "#5b6a62", "lineColor": "#8b949e", "edgeLabelBackground": "#1d2521", "tertiaryTextColor": "#f4f5f2"}}}%%
 flowchart TB
     CM[Caller model] <--> H[Harness<br/>20 scenarios]
     AG[Agent under test] <--> H
@@ -33,8 +36,14 @@ flowchart TB
     J --> R
     P -->|checks the judge| R
 
-    classDef guard fill:#c4245a,stroke:#8f1a41,color:#fff
+    classDef step fill:#1d2521,stroke:#5b6a62,color:#f4f5f2,stroke-width:1.5px
+    class CM,AG,H,P step
+    classDef store fill:#17324a,stroke:#4d86b3,color:#f4f5f2,stroke-width:1.5px
+    class CL,T store
+    classDef guard fill:#c4245a,stroke:#ff8fb0,color:#ffffff,stroke-width:2px
     class F,J guard
+    classDef good fill:#1b5e40,stroke:#5fd39a,color:#ffffff,stroke-width:1.5px
+    class R good
 ```
 
 The two pink boxes answer different questions. The fixed checks know what is true, and the judge knows only what the caller heard. The gap between them is the score.
