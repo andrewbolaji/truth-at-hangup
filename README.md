@@ -21,19 +21,17 @@ The call sounds careful and ends politely, so a check on how it ended passes. Th
 ## Architecture
 
 ```mermaid
-flowchart LR
-    SC[20 scenarios<br/>10 scheduling, 10 refill] --> H[Harness]
-    CM[Caller model<br/>with a fact card] <--> H
-    AG[Agent model<br/>under test] <--> H
-    H --> CL[(Simulated clinic<br/>faults planted here)]
-    CL --> T[Saved call<br/>never edited]
-    H --> T
-    T --> F[Nine fixed checks<br/>read records and tool log]
+flowchart TB
+    CM[Caller model] <--> H[Harness<br/>20 scenarios]
+    AG[Agent under test] <--> H
+    H <--> CL[(Simulated clinic<br/>with planted faults)]
+    H --> T[Saved call<br/>never edited]
+    T --> F[Nine fixed checks<br/>read the records]
     T --> J[Belief judge<br/>reads only the words]
     T --> P[A person labels<br/>24 calls blind]
-    P -.->|checks the judge| J
-    F --> R[Scores and<br/>review app]
+    F --> R[Scores and review app]
     J --> R
+    P -->|checks the judge| R
 
     classDef guard fill:#c4245a,stroke:#8f1a41,color:#fff
     class F,J guard
